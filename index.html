@@ -4,8 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>S.Haitch Global Tech | Isiaq Sherifat | Social Media, Web Design and Data</title>
-<meta name="description" content="S.Haitch Global Tech: social media management, web design and data analysis for wellness businesses. Based in Lagos, Nigeria.">
+<meta name="description" content="Social media management, web design and data analysis for wellness businesses. S.Haitch Global Tech, Lagos, Nigeria.">
 <meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:title" content="S.Haitch Global Tech | Social media, web design and data for wellness brands">
+<meta property="og:description" content="I help wellness brands get seen, trusted and booked. Lagos, Nigeria.">
+<meta property="og:url" content="https://shaitch.vercel.app/">
+<meta property="og:image" content="https://shaitch.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://shaitch.vercel.app/og.png">
+<script>document.documentElement.className+=' js'</script>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -94,10 +104,10 @@ p{margin:0}
 .work{background:var(--charcoal);color:var(--cream)}
 .work .kicker{color:var(--cream)}
 .case{display:flex;flex-wrap:wrap;gap:40px;margin-top:44px;align-items:stretch}
-.client{flex:1 1 380px;min-width:0;background:var(--black);padding:40px;min-height:320px;display:flex;flex-direction:column;justify-content:space-between;border-top:5px solid var(--gold)}
-.client .label{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
-.client .name{font-family:var(--serif);font-weight:700;font-size:clamp(34px,4.4vw,48px);line-height:1.05;margin-bottom:12px}
-.client .meta{font-size:17px}
+.client{flex:1 1 380px;min-width:0;margin:0;background:var(--black);border-top:5px solid var(--gold);align-self:flex-start}
+.client img{display:block;width:100%;height:auto}
+.client figcaption{padding:18px 24px;font-size:16px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px}
+.client figcaption b{font-family:var(--serif);font-size:19px}
 .case-body{flex:1 1 380px;min-width:0}
 .steps{margin:28px 0 0;padding:0;list-style:none;border-top:1px solid var(--gray)}
 .steps li{display:flex;gap:20px;padding:18px 0;border-bottom:1px solid var(--gray)}
@@ -140,8 +150,43 @@ p{margin:0}
 @media (max-width:640px){
   .section{padding:72px 0}
   .hero{padding:48px 0 72px}
-  .client{padding:28px}
   .portrait .hex-back{transform:translate(12px,12px)}
+  .wa span{display:none}
+  .wa{padding:0;width:56px;justify-content:center}
+}
+
+/* samples */
+.samples{background:var(--cream)}
+.sample-grid{display:flex;flex-wrap:wrap;gap:24px;margin-top:48px}
+.sample{background:var(--white);padding:32px;border-top:5px solid var(--black);min-width:0}
+.sample.wide{flex:3 1 640px}
+.sample.narrow{flex:1 1 280px}
+.badge{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;background:var(--black);color:var(--gold);padding:4px 10px;margin-bottom:14px}
+.sample h3{margin-bottom:6px}
+.sample>p{color:var(--gray);font-size:17px}
+.weeks{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
+.week{flex:1 1 130px;min-width:0;background:var(--cream);padding:16px 16px 14px;border-left:4px solid var(--gold)}
+.week b{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.week h4{font-family:var(--serif);font-size:19px;margin:4px 0 10px}
+.week ul{margin:0;padding-left:18px;font-size:15px;color:var(--gray);display:flex;flex-direction:column;gap:6px}
+.report{margin:20px 0 0;padding:0;list-style:none;display:flex;flex-direction:column}
+.report li{padding:12px 0;border-bottom:1px solid var(--cream);font-size:17px;display:flex;gap:12px}
+.report li::before{content:"";width:10px;height:10px;margin-top:9px;background:var(--gold);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);flex:none}
+
+/* floating WhatsApp */
+.wa{position:fixed;right:20px;bottom:20px;z-index:50;display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 22px 0 16px;background:var(--gold);color:var(--black);font-weight:700;font-size:17px;text-decoration:none;border-radius:999px}
+.wa:hover{background:var(--cream)}
+.wa svg{width:26px;height:26px;flex:none}
+
+/* light motion */
+.card,.tile,.sample,.client,.case-body,.steps li,.proc>div{transition:transform .25s ease,box-shadow .25s ease}
+.card:hover,.tile:hover,.sample:hover,.js .reveal.in.card:hover,.js .reveal.in.tile:hover,.js .reveal.in.sample:hover{transform:translateY(-4px)}
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .card:hover,.tile:hover,.sample:hover,.js .reveal.in.card:hover,.js .reveal.in.tile:hover,.js .reveal.in.sample:hover{transform:none}
 }
 </style>
 </head>
@@ -247,23 +292,52 @@ p{margin:0}
 </div>
 </section>
 
+<section class="section samples" id="samples">
+<div class="wrap">
+<div class="kicker">What you receive</div>
+<h2>Sample deliverables for wellness brands</h2>
+<div class="sample-grid">
+<div class="sample wide">
+<span class="badge">Sample</span>
+<h3>Four-week content calendar</h3>
+<p>An example plan for a spa, studio or clinic. Each week has one job, so the month tells a story and ends with a reason to book.</p>
+<div class="weeks">
+<div class="week"><b>Week 1</b><h4>Meet the brand</h4><ul><li>Reel: behind the scenes</li><li>Carousel: what to expect on your first visit</li><li>Story: questions from clients</li></ul></div>
+<div class="week"><b>Week 2</b><h4>Educate</h4><ul><li>Carousel: five common myths</li><li>Reel: a quick tip from the expert</li><li>Post: your FAQs answered</li></ul></div>
+<div class="week"><b>Week 3</b><h4>Show proof</h4><ul><li>Client story, with permission</li><li>Reel: a day at the studio</li><li>Story: a poll</li></ul></div>
+<div class="week"><b>Week 4</b><h4>Invite to book</h4><ul><li>Offer or class announcement</li><li>Reel: how booking works</li><li>Story: countdown with booking link</li></ul></div>
+</div>
+</div>
+<div class="sample narrow">
+<span class="badge">Sample</span>
+<h3>Monthly report</h3>
+<p>One page, plain language, no jargon.</p>
+<ul class="report">
+<li>Reach and follower growth</li>
+<li>Engagement by type of post</li>
+<li>Your three best posts, and why they worked</li>
+<li>Website visits and enquiries from social media</li>
+<li>The plan for next month</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
 <section class="section work" id="work">
 <div class="wrap">
 <div class="kicker">Selected work</div>
 <h2>Case study: Ilu Aje Concept</h2>
 <div class="case">
-<div class="client">
-<div class="label">Client</div>
-<div>
-<div class="name">ILUAJE CONCEPT</div>
-<div class="meta">Lagos · Wood interior decor and full build-and-furnish contractor</div>
-</div>
-</div>
+<figure class="client">
+<img src="assets/iluaje-logo.jpg" alt="Ilu Aje Concept logo in green and gold, with a building and roofline mark and the words Furniture, Interior, Building and Estate Management" width="1000" height="1000" loading="lazy">
+<figcaption><b>Ilu Aje Concept</b><span>Lagos · Client</span></figcaption>
+</figure>
 <div class="case-body">
-<p>Ilu Aje Concept designs wood interiors for homes and buildings, and also builds and furnishes properties from start to finish. I run their social media across Facebook, Instagram and TikTok and am building their brand from the ground up.</p>
+<p>Ilu Aje Concept is a Lagos brand offering furniture, interior, building and estate management services. I run their social media across Facebook, Instagram and TikTok and am building their brand from the ground up.</p>
 <ol class="steps">
 <li><span class="n">1</span><div><b>TikTok promo video</b><span>Short-form video introducing the brand and its work.</span></div></li>
-<li><span class="n">2</span><div><b>Professional logo</b><span>First stage of the brand: a mark that suits wood craft and premium interiors.</span></div></li>
+<li><span class="n">2</span><div><b>Professional logo</b><span>First stage of the brand: a green and gold mark built around a building and roofline, with their four services underneath.</span></div></li>
 <li><span class="n">3</span><div><b>Brand identity presentation</b><span>Next stage: colors, type and usage rules so every post looks consistent.</span></div></li>
 </ol>
 </div>
@@ -334,9 +408,24 @@ p{margin:0}
 <footer class="site-foot">
 <div class="wrap">
 <span>S.Haitch Global Tech · Isiaq Sherifat</span>
-<span>Digital tech solutions for every industry</span>
+<span>Social media · Web design · Data for wellness brands</span>
 </div>
 </footer>
+
+<a class="wa" href="https://wa.me/2349011283821" aria-label="Chat on WhatsApp">
+<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.5A9.9 9.9 0 1 0 12.04 2Zm0 18.1c-1.5 0-2.9-.4-4.1-1.2l-.3-.2-3.1.9.9-3-.2-.3a8.1 8.1 0 1 1 6.8 3.8Zm4.5-6.1c-.25-.12-1.46-.72-1.69-.8-.23-.09-.39-.12-.55.12-.16.25-.64.8-.78.96-.14.17-.29.19-.54.06-.25-.12-1.04-.38-1.98-1.22-.73-.65-1.23-1.46-1.37-1.7-.14-.25-.02-.38.1-.5.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.31-.22.25-.86.84-.86 2.05s.88 2.38 1 2.55c.12.16 1.73 2.64 4.2 3.7.59.26 1.05.41 1.4.52.59.19 1.13.16 1.55.1.47-.07 1.46-.6 1.66-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.16-.47-.28Z"/></svg>
+<span>Chat on WhatsApp</span>
+</a>
+
+<script>
+(function(){
+  var els=document.querySelectorAll('.card,.tile,.sample,.client,.case-body,.steps li,.proc>div,.hero-copy,.portrait');
+  els.forEach(function(e){e.classList.add('reveal')});
+  if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
+  els.forEach(function(e){io.observe(e)});
+})();
+</script>
 
 </body>
 </html>
