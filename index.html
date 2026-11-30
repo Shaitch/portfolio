@@ -173,6 +173,24 @@ p{margin:0}
 .report li{padding:12px 0;border-bottom:1px solid var(--cream);font-size:17px;display:flex;gap:12px}
 .report li::before{content:"";width:10px;height:10px;margin-top:9px;background:var(--gold);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);flex:none}
 
+/* packages */
+.packages{background:var(--white)}
+.packages .intro{color:var(--gray);margin-top:20px;max-width:640px}
+.pkgs{display:flex;flex-wrap:wrap;gap:24px;margin-top:44px;align-items:stretch}
+.pkg{flex:1 1 280px;min-width:0;background:var(--cream);padding:36px 32px;border-top:5px solid var(--gold);display:flex;flex-direction:column}
+.pkg.rec{background:var(--black);color:var(--cream)}
+.pkg .tier{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.pkg.rec .tier{color:var(--gold)}
+.pkg .price{font-family:var(--serif);font-weight:700;font-size:44px;line-height:1.1;margin:12px 0 2px}
+.pkg .per{font-size:15px;color:var(--gray)}
+.pkg.rec .per{color:var(--cream)}
+.pkg ul{margin:22px 0 30px;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:17px;flex:1}
+.pkg li::marker{color:var(--gold)}
+.pkg .btn{align-self:flex-start}
+.btn-dark{border:2px solid var(--black);color:var(--black)}
+.btn-dark:hover{background:var(--black);color:var(--cream)}
+.packages .note{margin-top:28px;color:var(--gray);font-size:17px}
+
 /* floating WhatsApp */
 .wa{position:fixed;right:20px;bottom:20px;z-index:50;display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 22px 0 16px;background:var(--gold);color:var(--black);font-weight:700;font-size:17px;text-decoration:none;border-radius:999px}
 .wa:hover{background:var(--cream)}
@@ -200,6 +218,7 @@ p{margin:0}
 </a>
 <nav class="nav" aria-label="Main">
 <a href="#services">Services</a>
+<a href="#packages">Packages</a>
 <a href="#work">Work</a>
 <a href="#process">Process</a>
 <a href="#contact">Contact</a>
@@ -324,6 +343,59 @@ p{margin:0}
 </div>
 </section>
 
+<section class="section packages" id="packages">
+<div class="wrap">
+<div class="kicker">Packages</div>
+<h2>Clear monthly packages</h2>
+<p class="intro">Prices are in naira and per month, so you know what you are paying before we talk. Not sure which fits? Message me and I will recommend one.</p>
+<div class="pkgs">
+
+<div class="pkg">
+<div class="tier">Starter</div>
+<div class="price">₦60,000</div>
+<div class="per">per month</div>
+<ul>
+<li>1 platform (Instagram or Facebook)</li>
+<li>8 posts a month with captions</li>
+<li>Monthly content calendar</li>
+<li>One-page monthly report</li>
+</ul>
+<a class="btn btn-dark" href="https://wa.me/2349011283821?text=Hi%2C%20I%27m%20interested%20in%20the%20Starter%20package.">Ask about Starter</a>
+</div>
+
+<div class="pkg rec">
+<div class="tier">Growth · Recommended</div>
+<div class="price">₦120,000</div>
+<div class="per">per month</div>
+<ul>
+<li>2 platforms</li>
+<li>12 posts a month, including 4 short videos</li>
+<li>Replies to comments and messages</li>
+<li>Monthly content calendar</li>
+<li>Monthly report with next steps</li>
+</ul>
+<a class="btn btn-gold" href="https://wa.me/2349011283821?text=Hi%2C%20I%27m%20interested%20in%20the%20Growth%20package.">Ask about Growth</a>
+</div>
+
+<div class="pkg">
+<div class="tier">Full</div>
+<div class="price">₦200,000</div>
+<div class="per">per month</div>
+<ul>
+<li>Facebook, Instagram and TikTok</li>
+<li>16 posts a month, including 6 short videos</li>
+<li>Website updates on your WordPress site</li>
+<li>Performance dashboard</li>
+<li>Monthly review call</li>
+</ul>
+<a class="btn btn-dark" href="https://wa.me/2349011283821?text=Hi%2C%20I%27m%20interested%20in%20the%20Full%20package.">Ask about Full</a>
+</div>
+
+</div>
+<p class="note">Need a new website? A WordPress site for your wellness business starts from ₦150,000, priced once, not monthly.</p>
+</div>
+</section>
+
 <section class="section work" id="work">
 <div class="wrap">
 <div class="kicker">Selected work</div>
@@ -419,7 +491,7 @@ p{margin:0}
 
 <script>
 (function(){
-  var els=document.querySelectorAll('.card,.tile,.sample,.client,.case-body,.steps li,.proc>div,.hero-copy,.portrait');
+  var els=document.querySelectorAll('.card,.tile,.sample,.pkg,.client,.case-body,.steps li,.proc>div,.hero-copy,.portrait');
   els.forEach(function(e){e.classList.add('reveal')});
   if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
   var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});
