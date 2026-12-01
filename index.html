@@ -28,7 +28,7 @@
   --sans: Calibri, Carlito, "Segoe UI", system-ui, sans-serif;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
 body{margin:0;font-family:var(--sans);font-size:18px;line-height:1.6;color:var(--charcoal);background:var(--cream)}
 img{max-width:100%}
 a{color:inherit}
@@ -47,7 +47,12 @@ p{margin:0}
 .section h2{margin:18px 0 0}
 
 /* header */
-.site-head{background:var(--black);color:var(--cream)}
+.site-head{background:var(--black);color:var(--cream);position:sticky;top:0;z-index:40}
+.menu-btn{display:none;width:48px;height:48px;padding:0;border:0;background:transparent;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.menu-btn span{display:block;width:26px;height:3px;background:var(--cream);transition:transform .25s ease,opacity .2s ease}
+.menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(9px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-9px) rotate(-45deg)}
 .site-head .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:center;justify-content:space-between;padding-top:18px;padding-bottom:18px}
 .brand{display:flex;align-items:center;gap:14px;text-decoration:none}
 .brand b{display:block;font-family:var(--serif);font-size:26px;line-height:1.1;letter-spacing:.12em;color:var(--gold)}
@@ -156,6 +161,17 @@ p{margin:0}
   .wa{padding:0;width:56px;justify-content:center}
 }
 
+/* phones: hamburger menu (tablet and desktop keep the full menu) */
+@media (max-width:640px){
+  .site-head .wrap{padding-top:10px;padding-bottom:10px}
+  .brand b{font-size:22px}
+  .js .menu-btn{display:flex}
+  .js .nav{display:none;width:100%;flex-direction:column;gap:0;margin-top:6px;border-top:1px solid var(--charcoal)}
+  .js .nav.open{display:flex}
+  .js .nav a{padding:16px 0;font-size:19px;border-bottom:1px solid var(--charcoal)}
+  html{scroll-padding-top:72px}
+}
+
 /* samples */
 .samples{background:var(--cream)}
 .sample-grid{display:flex;flex-wrap:wrap;gap:24px;margin-top:48px}
@@ -192,6 +208,12 @@ p{margin:0}
 .btn-dark:hover{background:var(--black);color:var(--cream)}
 .packages .note{margin-top:28px;color:var(--gray);font-size:17px}
 
+@media (max-width:640px){
+  .week{flex-basis:100%}
+  .card,.pkg{padding:28px 24px}
+  .sample{padding:26px 20px}
+}
+
 /* floating WhatsApp */
 .wa{position:fixed;right:20px;bottom:20px;z-index:50;display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 22px 0 16px;background:var(--gold);color:var(--black);font-weight:700;font-size:17px;text-decoration:none;border-radius:999px}
 .wa:hover{background:var(--cream)}
@@ -216,7 +238,8 @@ p{margin:0}
 <a class="brand" href="#top" aria-label="S.Haitch Global Tech, home">
 <span><b>S.HAITCH</b><small>Global Tech</small></span>
 </a>
-<nav class="nav" aria-label="Main">
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
+<nav class="nav" id="site-nav" aria-label="Main">
 <a href="#services">Services</a>
 <a href="#packages">Packages</a>
 <a href="#work">Work</a>
@@ -479,6 +502,18 @@ p{margin:0}
 </a>
 
 <script>
+(function(){
+  var btn=document.querySelector('.menu-btn'),nav=document.getElementById('site-nav');
+  function setMenu(open){
+    nav.classList.toggle('open',open);
+    btn.setAttribute('aria-expanded',open?'true':'false');
+    btn.setAttribute('aria-label',open?'Close menu':'Open menu');
+  }
+  btn.addEventListener('click',function(){setMenu(btn.getAttribute('aria-expanded')!=='true')});
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){setMenu(false);btn.focus()}});
+  window.matchMedia('(min-width:641px)').addEventListener('change',function(m){if(m.matches)setMenu(false)});
+})();
 (function(){
   var els=document.querySelectorAll('.card,.tile,.sample,.pkg,.client,.case-body,.steps li,.proc>div,.hero-copy,.portrait');
   els.forEach(function(e){e.classList.add('reveal')});
