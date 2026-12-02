@@ -344,6 +344,39 @@ p{margin:0}
 .vgrid .card{background:var(--white)}
 @media (max-width:900px){.abt-hero .hero-wrap{grid-template-columns:1fr;gap:36px}.abt-photo{max-width:420px;margin-left:auto;margin-right:auto;width:calc(100% - 14px)}}
 @media (max-width:640px){.exp .card ul{columns:1}.tlist li{flex:1 1 140px;min-width:0}}
+
+/* about: phone polish */
+.abt-hero .role i{font-style:normal;opacity:.7}
+@media (max-width:640px){
+  .abt-hero.hero2{padding:36px 0 52px}
+  .abt-hero .hero-wrap{gap:30px}
+  .abt-photo{width:min(300px,calc(100% - 28px));margin:0 auto 14px}
+  .abt-photo img{box-shadow:10px 10px 0 var(--gold);aspect-ratio:3/4;object-fit:cover;object-position:center 12%}
+  .abt-hero .hero-copy{text-align:center}
+  .abt-hero h1{font-size:36px}
+  .abt-hero .role{display:flex;flex-direction:column;gap:2px;font-size:17px;margin-top:10px}
+  .abt-hero .role i{display:none}
+  .abt-hero .sub{text-align:left;font-size:17px;margin-top:20px}
+  .abt-hero .sub+.sub{font-size:16px;margin-top:12px}
+  .abt-hero .loc{margin-top:22px;font-size:13px}
+  .story,.exp,.tools,.vals,.cta-sec{padding-top:56px;padding-bottom:56px}
+  .story h2,.exp h2,.tools h2,.vals h2{font-size:28px}
+  .story .txt{gap:14px;font-size:17px;margin-top:20px;padding-left:16px;border-left:3px solid var(--gold)}
+  .story .txt p:first-child{font-size:19px;color:var(--black)}
+  .exp .card{padding:26px 22px}
+  .exp .card ul{display:flex;flex-direction:row;flex-wrap:wrap;gap:8px;padding:0;list-style:none}
+  .exp .card li{margin:0;padding:7px 12px;border:1px solid #d8cdb8;background:var(--white);border-radius:999px;font-size:14.5px;line-height:1.25}
+  .tgrp{margin-top:28px}
+  .tlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .tlist li{min-width:0;padding:16px 14px;font-size:17px;text-align:center}
+  .tlist li:only-child{grid-column:1/-1}
+  .vgrid{gap:12px;margin-top:28px}
+  .vgrid .card{padding:20px 20px 22px;display:grid;grid-template-columns:44px 1fr;column-gap:14px;align-items:start}
+  .vgrid .card .num{grid-row:1/3;font-size:26px;margin:0}
+  .vgrid .card h3{font-size:18px;margin:0 0 6px}
+  .vgrid .card p{margin:0;font-size:15.5px}
+  .cta-sec p{font-size:17px}
+}
 /* services */
 .svc-hero .sub{max-width:720px}
 .svc-hero h1{margin-top:20px}
