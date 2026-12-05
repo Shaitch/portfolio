@@ -70,7 +70,7 @@
   tabs.forEach(function(t){t.addEventListener('click',function(){
     tabs.forEach(function(x){x.setAttribute('aria-pressed',x===t?'true':'false')});
     var f=t.dataset.filter;
-    items.forEach(function(i){i.hidden=!(f==='all'||i.dataset.type===f||i.dataset.cat===f)});
+    items.forEach(function(i){i.hidden=!(f==='all'||i.dataset.type===f||i.dataset.cat===f)});var sc=document.getElementById('showcases');if(sc){sc.hidden=!sc.querySelector('.work-item:not([hidden])')}
   })});
 })();
 
