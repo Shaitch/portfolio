@@ -417,3 +417,14 @@ p{margin:0}
 .site:hover .go-arrow{color:var(--black);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
 @media (max-width:900px){.show-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.show-grid{grid-template-columns:1fr}.sites{grid-template-columns:1fr}.sgrp{margin-top:30px}.jump a{font-size:14px;padding:9px 14px}}
+
+/* home: website project card */
+.work-link{list-style:none}
+.web-card{text-decoration:none;display:block;background:linear-gradient(160deg,#1a1a1a,#000)}
+.web-card .browser{position:absolute;left:14px;right:14px;top:24px;bottom:96px;border:1px solid #444;border-radius:8px;background:#111;overflow:hidden;display:flex;flex-direction:column;transition:transform .4s ease}
+.web-card:hover .browser{transform:translateY(-4px)}
+.web-card .bar{display:flex;gap:6px;padding:10px;border-bottom:1px solid #333}
+.web-card .bar i{width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.web-card .pg{display:flex;flex-direction:column;gap:10px;padding:14px 12px}
+.web-card .pg em{font-style:normal;font-size:13px;font-weight:700;color:var(--cream);padding:11px 10px;border-left:3px solid var(--gold);background:#1c1c1c;overflow-wrap:anywhere}
+@media (max-width:640px){.web-card .pg em{font-size:11.5px;padding:9px 8px}.web-card .browser{left:10px;right:10px;top:16px;bottom:80px}}
