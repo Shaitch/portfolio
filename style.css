@@ -428,3 +428,10 @@ p{margin:0}
 .web-card .pg{display:flex;flex-direction:column;gap:10px;padding:14px 12px}
 .web-card .pg em{font-style:normal;font-size:13px;font-weight:700;color:var(--cream);padding:11px 10px;border-left:3px solid var(--gold);background:#1c1c1c;overflow-wrap:anywhere}
 @media (max-width:640px){.web-card .pg em{font-size:11.5px;padding:9px 8px}.web-card .browser{left:10px;right:10px;top:16px;bottom:80px}}
+.site{padding:0 0 18px;gap:8px;overflow:hidden}
+.site img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:top;background:var(--charcoal);transition:transform .35s ease}
+.site:hover img{transform:scale(1.03)}
+.site .dom,.site .go-arrow{padding:0 20px}
+.site .dom{margin-top:6px}
+.site{min-height:0}
+.site:not(:has(img)){padding:20px 22px}
