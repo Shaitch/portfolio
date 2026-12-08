@@ -469,3 +469,7 @@ p{margin:0}
 .web-card .pg.shots img:nth-child(4){animation-delay:12s}
 @keyframes shotfade{0%{opacity:0}4%{opacity:1}25%{opacity:1}29%{opacity:0}100%{opacity:0}}
 @media (prefers-reduced-motion:reduce){.web-card .pg.shots img{animation:none}.web-card .pg.shots img:nth-child(n+2){display:none}}
+.soc-lg{justify-content:center;gap:18px;margin-top:48px}
+.soc-lg a{width:60px;height:60px;border-color:var(--gold);color:var(--gold);transition:background .2s,color .2s}
+.soc-lg a:hover{background:var(--gold);color:var(--black)}
+.soc-lg svg{width:28px;height:28px}
