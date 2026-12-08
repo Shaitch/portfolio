@@ -455,3 +455,9 @@ p{margin:0}
 .ct-next h2{width:100%;max-width:none;margin:0 0 28px}
 .ct-note{max-width:none;letter-spacing:.06em;font-size:14px;margin-top:26px!important}
 .contact .cta{margin-bottom:0}
+/* tool logos */
+.tlist li{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;min-width:170px}
+.tlist .tlogo{display:flex;align-items:center;justify-content:center;width:84px;height:84px;background:#fff;border-radius:16px;padding:14px}
+.tlist .tlogo img{max-width:100%;max-height:100%;width:auto;height:auto;display:block;object-fit:contain}
+.tlist .tname{font-family:var(--serif);font-weight:700;font-size:18px;line-height:1.2}
+@media (max-width:640px){.tlist li{padding:16px 10px;gap:12px}.tlist .tname{font-size:16px}.tlist .tlogo{width:72px;height:72px;padding:12px}}
