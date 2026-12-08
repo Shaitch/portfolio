@@ -455,3 +455,11 @@ p{margin:0}
 .ct-next h2{width:100%;max-width:none;margin:0 0 28px}
 .ct-note{max-width:none;letter-spacing:.06em;font-size:14px;margin-top:26px!important}
 .contact .cta{margin-bottom:0}
+.web-card .pg.shots{display:block;position:relative;flex:1;min-height:0;padding:0;overflow:hidden;background:#fff}
+.web-card .pg.shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;animation:shotfade 16s infinite}
+.web-card .pg.shots img:nth-child(1){opacity:1;animation-delay:0s}
+.web-card .pg.shots img:nth-child(2){animation-delay:4s}
+.web-card .pg.shots img:nth-child(3){animation-delay:8s}
+.web-card .pg.shots img:nth-child(4){animation-delay:12s}
+@keyframes shotfade{0%{opacity:0}4%{opacity:1}25%{opacity:1}29%{opacity:0}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.web-card .pg.shots img{animation:none}.web-card .pg.shots img:nth-child(n+2){display:none}}
