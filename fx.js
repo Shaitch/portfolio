@@ -12,11 +12,11 @@
     var LINK=150,GOLD='236,228,212';
     function size(){
       var r=hero.getBoundingClientRect();
-      dpr=Math.min(window.devicePixelRatio||1,2);
+      dpr=Math.min(window.devicePixelRatio||1,(hero.clientWidth<700?1.5:2));
       W=Math.max(1,r.width);H=Math.max(1,r.height);
       cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
       LINK=W<700?125:170;
-      var n=Math.round(Math.min(W<700?32:78,W*H/15000));
+      var n=Math.round(Math.min(W<700?70:78,W*H/(W<700?10500:15000)));
       while(pts.length<n)pts.push(mk());
       pts.length=n;
       pts.forEach(function(p){if(p.x>W)p.x=Math.random()*W;if(p.y>H)p.y=Math.random()*H});
@@ -78,9 +78,14 @@
     if(reduce){ /* single still frame */
       frame(0);cancelAnimationFrame(raf);
     }
-    window.addEventListener('resize',function(){size();if(reduce){frame(0);cancelAnimationFrame(raf)}});
+    var lw=0,lh=0,rt=0;
+    function onResize(){var r=hero.getBoundingClientRect();if(Math.abs(r.width-lw)<1&&Math.abs(r.height-lh)<2)return;lw=r.width;lh=r.height;clearTimeout(rt);rt=setTimeout(function(){size();if(reduce){frame(0);cancelAnimationFrame(raf)}},120)}
+    lw=hero.getBoundingClientRect().width;lh=hero.getBoundingClientRect().height;
+    if('ResizeObserver' in window)new ResizeObserver(onResize).observe(hero);else window.addEventListener('resize',onResize);
     hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
     hero.addEventListener('pointerleave',function(){mx=my=-9999});
+    hero.addEventListener('pointerup',function(){mx=my=-9999});
+    hero.addEventListener('pointercancel',function(){mx=my=-9999});
     if('IntersectionObserver' in window){
       new IntersectionObserver(function(en){en[0].isIntersecting&&!document.hidden?start():stop()},{threshold:0}).observe(hero);
     }else start();
